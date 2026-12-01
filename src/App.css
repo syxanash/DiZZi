@@ -24,12 +24,19 @@
 }
 
 @keyframes grid-flow {
-  from { background-position: 0 0, 0 0; }
-  to   { background-position: 64px 64px, 64px 64px; }
+  from {
+    background-position: 0 0, 0 0;
+  }
+
+  to {
+    background-position: 64px 64px, 64px 64px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grid-bg { animation: none; }
+  .grid-bg {
+    animation: none;
+  }
 }
 
 .grid-bg::after {
@@ -81,17 +88,15 @@
   /* fallback for browsers without shape() */
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 30% 67.2%, 0 67.2%);
 
-  clip-path: shape(
-    from 0 0,
-    line to 100% 0,
-    line to 100% 100%,
-    line to 50% 100%,
-    line to 35% 84.1%,
-    curve to 24% 67.2% with 30% 67.2%,
-    line to 30px 67.2%,
-    curve to 0 calc(67.2% - 30px) with 0 67.2%,
-    close
-  );
+  clip-path: shape(from 0 0,
+      line to 100% 0,
+      line to 100% 100%,
+      line to 50% 100%,
+      line to 35% 84.1%,
+      curve to 24% 67.2% with 30% 67.2%,
+      line to 30px 67.2%,
+      curve to 0 calc(67.2% - 30px) with 0 67.2%,
+      close);
 }
 
 .title-pill {
@@ -129,32 +134,39 @@
   font-size: 0.62em;
 }
 
-/* ---------- Crosshair glyph ---------- */
-.crosshair {
+.settings-btn {
   position: absolute;
   left: 29%;
-  top: 9%;
-  width: 1.5%;
+  top: 8%;
+  width: clamp(20px, 2.3%, 36px);
   aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
   border: 2px solid var(--glass-blue-hi);
   border-radius: 4px;
   box-shadow: 0 0 8px rgba(111, 155, 216, 0.8);
+  color: var(--glass-blue-hi);
+  cursor: pointer;
   z-index: 5;
 }
 
-.crosshair span {
-  position: absolute;
-  background: var(--glass-blue-hi);
+.settings-btn:focus-visible {
+  outline: 2px solid var(--glass-blue-hi);
+  outline-offset: 3px;
 }
 
-.crosshair span:first-child {
-  inset: 45% 12% auto 12%;
-  height: 2px;
+.settings-btn svg {
+  width: 88%;
+  height: 88%;
+  display: block;
+  filter: drop-shadow(0 0 2px rgba(111, 155, 216, 0.8));
+  transition: transform 0.4s ease;
 }
 
-.crosshair span:last-child {
-  inset: 12% 45% 12% auto;
-  width: 2px;
+.settings-btn:hover svg {
+  transform: rotate(90deg);
 }
 
 /* ---------- Circular gauge ---------- */
@@ -281,6 +293,7 @@
   backdrop-filter: blur(2px);
   z-index: 1;
 }
+
 .side-panel-bottom {
   position: absolute;
   left: 6.5%;

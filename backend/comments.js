@@ -5,7 +5,7 @@ import _ from 'lodash';
 export const AUDIO_DIR = fileURLToPath(new URL('./public/audio', import.meta.url));
 
 // single source of truth, the frontend gets it from /api/config
-export const GOOD_LAUNCH_RPM = Number(process.env.GOOD_LAUNCH_RPM) || 9500;
+export const GOOD_LAUNCH_RPM = Number(process.env.GOOD_LAUNCH_RPM) || 8000;
 
 const clips = readdirSync(AUDIO_DIR).map((file) => file.replace(/\.wav$/, ''));
 const praises = clips.filter((name) => name.startsWith('praise_'));

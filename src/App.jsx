@@ -274,10 +274,13 @@ function App() {
             </div>
           </div>
 
-          {/* little crosshair glyph */}
-          <div className="crosshair" aria-label="Options" onClick={() => setActionsOpen(true)}>
-            <span></span><span></span>
-          </div>
+          <button type="button" className="settings-btn" aria-label="Open settings" onClick={() => setActionsOpen(true)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor"
+                strokeWidth="3" strokeDasharray="3.34 3.34" />
+              <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" strokeWidth="3" />
+            </svg>
+          </button>
 
           {/* ai interface tab */}
           <div className="ai-tab">
