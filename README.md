@@ -1,11 +1,11 @@
 # DiZZi 0.2 [![blog](https://raw.githubusercontent.com/syxanash/awesome-web-desktops/refs/heads/main/assets/notebook.png)](https://blog.simone.computer/reverse-beyblade-launch-tracker)
 
 [DiZZi](https://beyblade.fandom.com/wiki/Dizzi) is Kenny's AI companion from the 2001 Beyblade anime, brought back as a web app.
-It connects to a [Beybattle Pass BX-09](https://beyblade.fandom.com/wiki/Beybattle_Pass), shows your Shoot Power data, and roasts your launches.
+It connects to a [Beybattle Pass BX-09](https://beyblade.fandom.com/wiki/Beybattle_Pass), shows your Launch Power data, and roasts your launches.
 
 ## Screenshot
 
-![screenshot](external-assets/dizzi.png)
+![screenshot](docs/assets/dizzi.png)
 
 ## Download the desktop app
 
@@ -63,14 +63,14 @@ Create a `.env` file in the project root (`.env.local` is also loaded, for local
 ```
 AI_ENABLED=true
 BACKEND_PORT=4567
-GOOD_LAUNCH_RPM=9800
+GOOD_LAUNCH_RPM=8000
 ```
 
 | Variable       | Default | Description                                                                 |
 |----------------|---------|-----------------------------------------------------------------------------|
 | `AI_ENABLED`   | `false` | `true`: Gemma 3 launch comments read by Phonon. `false`: prerecorded clips, no Ollama needed |
 | `BACKEND_PORT` | `4567`  | Port of the backend server; the frontend proxies `/api` and `/ws` to it    |
-| `GOOD_LAUNCH_RPM` | `9800` | The RPM threshold that DiZZi considers good enough to praise your score! |
+| `GOOD_LAUNCH_RPM` | `8000` | The RPM threshold that DiZZi considers good enough to praise your score! |
 
 ## Usage
 
@@ -96,26 +96,11 @@ To run the desktop app from source (AI is always disabled there), run:
 npm run electron
 ```
 
-## Settings
-
-Click the small square button with a cross inside (next to the logo) to access the following settings:
-
-- Reset all scores in the Beybattle Pass (⚠️ This will erase all your launch data!)
-- Disconnect the Beybattle Pass from the app
-- Toggle fullscreen mode
-- Enter Competitive Mode
-
-![settings](external-assets/reset.png)
-
-## Competitive Mode
-
-By selecting Competitive Mode, you can connect two Beybattle Pass devices simultaneously. The app will then display which player has the higher score after both players launch the beys:
-
-![competitive](external-assets/competitive.png)
+For a full tour of every feature (Settings, Competitive Mode, DiZZi's voice and more), see the **[Usage Guide](docs/USAGE.md)**.
 
 ## Architecture
 
-![architecture](external-assets/beyblade-arch.png)
+![architecture](docs/assets/beyblade-arch.png)
 
 The Node backend reads launch data from the Beybattle Pass over Bluetooth LE and streams it to the React frontend over a WebSocket. When AI is enabled, the backend asks Gemma 3 (via Ollama) to comment on each launch, and Phonon (also via Ollama) reads the comment out loud. When AI is disabled, Ollama is never queried: the backend picks a prerecorded praise clip for strong launches or a roast clip for weak ones (from `backend/public/audio`), and the frontend plays it.
 

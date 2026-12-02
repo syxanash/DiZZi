@@ -181,7 +181,7 @@ function renderTerminalText(recording, competitive, goodLaunchRpm) {
 
     return <>
       {recording.status === 'launched' ?
-        <><p>Shoot Power:</p>
+        <><p>Launch Power:</p>
           <div style={{ textAlign: 'center' }}>
             <ScoreCounter
               key={recording.lifetimeCounter}
