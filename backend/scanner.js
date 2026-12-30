@@ -8,6 +8,12 @@ const peripheralName = 'BEYBLADE_TOOL01';
 const subChar = '55c4f002f8eb11ecb9390242ac120002';
 const writeChar = '55c4f001f8eb11ecb9390242ac120002';
 
+const REQ_BYTES = {
+  HEADER: 0x51,
+  BODY: 0x74,
+  CLEAR: 0x75,
+};
+
 const CONNECT_TIMEOUT_MS = 10000;
 const READ_TIMEOUT_MS = 3000;
 
@@ -56,19 +62,19 @@ function withTimeout(promise, ms, label) {
 export async function sendReset(id) {
   const device = getDevice(id);
   if (!device?.writeCharacteristic) throw new Error('Beyblade tool not connected');
-  await device.writeCharacteristic.writeAsync(Buffer.from([0x75]), true);
+  await device.writeCharacteristic.writeAsync(Buffer.from([REQ_BYTES.CLEAR]), true);
 }
 
 export async function getRecordings(id) {
   const device = getDevice(id);
   if (!device?.writeCharacteristic) throw new Error('Beyblade tool not connected');
-  await device.writeCharacteristic.writeAsync(Buffer.from([0x51]), true);
+  await device.writeCharacteristic.writeAsync(Buffer.from([REQ_BYTES.HEADER]), true);
   await delay(700);
   if (!device?.writeCharacteristic) throw new Error('Beyblade tool not connected');
   // set before writing: notifications can arrive before the write is ACKed
   device.expectingHistory = true;
   try {
-    await device.writeCharacteristic.writeAsync(Buffer.from([0x74]), true);
+    await device.writeCharacteristic.writeAsync(Buffer.from([REQ_BYTES.BODY]), true);
   } catch (err) {
     device.expectingHistory = false;
     throw err;
